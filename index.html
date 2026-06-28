@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://fonts.gstatic.com https://cdn.discordapp.com data: blob:; connect-src 'self' https://solarislauncher.com wss://solarislauncher.com https://launcher.yefeblgn.net wss://launcher.yefeblgn.net http://localhost:8000 ws://localhost:8000 https://discord.com https://api.mcsrvstat.us https://mc-heads.net https://crafatar.com https://meta.fabricmc.net https://maven.fabricmc.net https://libraries.minecraft.net https://resources.download.minecraft.net https://textures.minecraft.net https://launchermeta.mojang.com https://piston-meta.mojang.com https://piston-data.mojang.com https://api.adoptium.net https://github.com https://objects.githubusercontent.com https://api.modrinth.com https://api.mojang.com https://raw.githubusercontent.com; img-src 'self' cfproxy: https://s.namemc.com https://textures.minecraft.net https://cdn.discordapp.com https://mc-heads.net https://crafatar.com https://i.imgur.com https://cdn.modrinth.com https://launcher.modrinth.com https://raw.githubusercontent.com data: blob:" />
+    <title>Solaris Launcher</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+      /* Instant boot loader — painted before the JS bundle executes so the
+         window never shows blank. React fades it out (.bl-hide) once ready. */
+      #boot-loader {
+        position: fixed; inset: 0; z-index: 9999;
+        display: flex; flex-direction: column; align-items: center; justify-content: center;
+        gap: 26px;
+        background: rgba(8, 8, 10, 0.72);
+        backdrop-filter: blur(26px) saturate(118%);
+        -webkit-backdrop-filter: blur(26px) saturate(118%);
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        opacity: 1;
+        transition: opacity 0.55s cubic-bezier(0.4, 0, 0.2, 1);
+        -webkit-app-region: drag; user-select: none;
+      }
+      #boot-loader.bl-hide { opacity: 0; pointer-events: none; }
+      #boot-loader .bl-logo {
+        width: 94px; height: 94px; border-radius: 22px; object-fit: contain;
+        filter: grayscale(1) brightness(1.15) drop-shadow(0 0 30px rgba(255, 255, 255, 0.22));
+        animation: bl-pop 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) both,
+                   bl-float 3.4s ease-in-out 0.6s infinite;
+      }
+      @keyframes bl-pop  { from { opacity: 0; transform: scale(0.7);  } to { opacity: 1; transform: scale(1); } }
+      @keyframes bl-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+      #boot-loader .bl-bar {
+        position: relative; width: 190px; height: 4px;
+        background: rgba(255, 255, 255, 0.08); border-radius: 99px; overflow: hidden;
+      }
+      /* Determinate fill: visibly climbs toward ~90% while the app boots, then
+         React snaps it to 100% (.bl-done) right before the loader fades out. */
+      #boot-loader .bl-fill {
+        position: absolute; top: 0; left: 0; height: 100%; width: 0%;
+        border-radius: 99px;
+        background: linear-gradient(90deg, #d4d4da, #fafafa);
+        box-shadow: 0 0 12px rgba(255, 255, 255, 0.35);
+        animation: bl-grow 1.8s cubic-bezier(0.25, 0.8, 0.35, 1) forwards;
+      }
+      @keyframes bl-grow { 0% { width: 0%; } 35% { width: 45%; } 70% { width: 78%; } 100% { width: 92%; } }
+      #boot-loader.bl-done .bl-fill {
+        animation: none; width: 100%; transition: width 0.3s ease-out;
+      }
+      #boot-loader .bl-update {
+        font-size: 12px; font-weight: 500; letter-spacing: 0.2px;
+        color: rgba(255, 255, 255, 0.55); min-height: 15px;
+        opacity: 0; transition: opacity 0.3s;
+      }
+      #boot-loader .bl-update.bl-show { opacity: 1; }
+      @media (prefers-reduced-motion: reduce) {
+        #boot-loader .bl-logo { animation: none; }
+        /* keep the fill animation — it's loading feedback, not decoration —
+           but make it linear/quick so there's no easing motion. */
+        #boot-loader .bl-fill { animation-timing-function: linear; }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="boot-loader">
+      <img class="bl-logo" id="bl-logo" alt="" />
+      <div class="bl-bar"><div class="bl-fill"></div></div>
+      <div class="bl-update" id="bl-update"></div>
+    </div>
+    <script>
+      /* Set the logo via JS so Vite's HTML build doesn't try to resolve a
+         public-dir asset; relative path works under file:// (prod) and dev. */
+      document.getElementById('bl-logo').src = './solarislogo.png';
+    </script>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

@@ -1,0 +1,129 @@
+{
+  "name": "solaris-launcher",
+  "version": "2.9.2",
+  "displayVersion": "0.4.5",
+  "description": "Solaris Minecraft Launcher",
+  "main": "electron/main.js",
+  "scripts": {
+    "dev": "concurrently -n VITE,ELECTRON -c cyan,yellow \"vite\" \"node scripts/electron-dev.js\"",
+    "dev:all": "concurrently -k -n BACKEND,VITE,ELECTRON -c green,cyan,yellow \"node scripts/start-backend.js\" \"wait-on http://127.0.0.1:8000/health && vite\" \"wait-on http://127.0.0.1:8000/health && node scripts/electron-dev.js\"",
+    "build": "vite build",
+    "build:mod": "node scripts/build-mod.js",
+    "dist": "npm run build && electron-builder",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "axios": "^1.7.2",
+    "dayjs": "^1.11.13",
+    "discord-rpc": "^4.0.1",
+    "dotenv": "^16.6.1",
+    "electron-store": "^8.2.0",
+    "electron-updater": "^6.8.3",
+    "framer-motion": "^11.3.28",
+    "lucide-react": "^1.14.0",
+    "minecraft-launcher-core": "^3.18.0",
+    "minecraft-lookup": "^1.1.36",
+    "mineflayer": "^4.37.1",
+    "mineflayer-pathfinder": "^2.4.5",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-virtuoso": "^4.12.3",
+    "skinview3d": "^3.4.2",
+    "vec3": "^0.2.0",
+    "zustand": "^4.5.5"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.0",
+    "@vitejs/plugin-react": "^4.3.1",
+    "concurrently": "^8.2.2",
+    "cross-env": "^7.0.3",
+    "electron": "^31.3.1",
+    "electron-builder": "^24.13.3",
+    "tailwindcss": "^4.3.0",
+    "vite": "^5.3.5",
+    "wait-on": "^7.2.0"
+  },
+  "build": {
+    "appId": "com.solarislauncher.app",
+    "productName": "Solaris Launcher",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "node_modules/**/*",
+      ".env",
+      ".env.production",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "assets/",
+        "to": "assets/"
+      },
+      {
+        "from": "resources/frpc/",
+        "to": "frpc/",
+        "filter": [
+          "**/*"
+        ]
+      },
+      {
+        "from": "resources/sodium/",
+        "to": "sodium/",
+        "filter": [
+          "**/*"
+        ]
+      },
+      {
+        "from": "resources/krypton/",
+        "to": "krypton/",
+        "filter": [
+          "**/*"
+        ]
+      },
+      {
+        "from": "resources/lithium/",
+        "to": "lithium/",
+        "filter": [
+          "**/*"
+        ]
+      },
+      {
+        "from": "resources/ferritecore/",
+        "to": "ferritecore/",
+        "filter": [
+          "**/*"
+        ]
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "assets/solarisicon.ico"
+    },
+    "nsis": {
+      "oneClick": true,
+      "allowToChangeInstallationDirectory": false,
+      "installerIcon": "assets/solarisicon.ico",
+      "uninstallerIcon": "assets/solarisicon.ico"
+    },
+    "publish": {
+      "provider": "generic",
+      "url": "https://solarislauncher.com/updates"
+    }
+  }
+}

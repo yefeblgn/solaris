@@ -1,0 +1,49 @@
+# SOLARIS LAUNCHER SOURCE-AVAILABLE LICENSE
+
+Copyright (c) 2026 yefeblgn. All rights reserved.
+
+## 1. DEFINITIONS
+"Software" refers to the Solaris Launcher source code, compiled binaries, assets, and documentation contained within this repository.
+"Author" refers to the copyright holder, yefeblgn.
+
+## 2. GRANT OF LICENSE
+This License grants you the right to view, download, compile, and run the Software solely for personal, non-commercial, and educational purposes. 
+
+## 3. RESTRICTIONS
+You are strictly prohibited from:
+- **Redistribution**: You may not redistribute, publish, host, or make the Software (including modified versions or derivatives) available to third parties in any form (source code or compiled binaries).
+- **Commercial Use**: You may not sell, rent, lease, license, or otherwise exploit the Software, its source code, or any derivative works for commercial purposes or financial gain.
+- **Sublicensing**: You may not sublicense or delegate the rights granted under this License.
+- **Rebranding**: You may not rebrand, rename, or distribute the Software under a different name or brand.
+
+## 4. DERIVATIVE WORKS
+You may modify the source code solely for your own personal use. Any modifications or derivative works remain subject to the restrictions of this License and cannot be distributed, shared, or sold.
+
+## 5. NO WARRANTY
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY CLAIM, DAMAGES, OR OTHER LIABILITY.
+
+---
+
+# SOLARIS LAUNCHER KAYNAK KODU KULLANIM LİSANSI
+
+Telif Hakkı (c) 2026 yefeblgn. Tüm hakları saklıdır.
+
+## 1. TANIMLAR
+"Yazılım", bu depoda (repository) yer alan Solaris Launcher kaynak kodunu, derlenmiş dosyalarını, görsel/işitsel varlıklarını ve dökümantasyonunu ifade eder.
+"Yazar", telif hakkı sahibi olan yefeblgn'i ifade eder.
+
+## 2. LİSANS İZNİ
+Bu Lisans, Yazılımı yalnızca kişisel, ticari olmayan ve eğitim amaçlı olarak inceleme, indirme, derleme ve çalıştırma hakkı tanır.
+
+## 3. KISITLAMALAR
+Aşağıdaki eylemler kesinlikle yasaktır:
+- **Dağıtım**: Yazılımın kaynak kodunu veya derlenmiş sürümlerini (değiştirilmiş veya türetilmiş halleri dahil) hiçbir şekilde üçüncü şahıslarla paylaşamaz, dağıtamaz, barındıramaz veya yayınlayamazsınız.
+- **Ticari Kullanım**: Yazılımı, kaynak kodunu veya bunlardan türetilen çalışmaları ticari amaçlarla satamaz, kiralayamaz, lisanslayamaz veya herhangi bir finansal kazanç sağlamak amacıyla kullanamazsınız.
+- **Alt Lisanslama**: Bu lisans kapsamındaki hakları başkalarına devredemez veya alt lisans veremezsiniz.
+- **Yeniden Markalama**: Yazılımı yeniden adlandırarak, logosunu/temasını değiştirerek farklı bir ad veya marka altında dağıtamazsınız.
+
+## 4. TÜRETİLMİŞ ESERLER
+Kaynak kodunu yalnızca kendi kişisel kullanımınız için değiştirebilirsiniz. Yapılan değişiklikler veya türetilen çalışmalar bu Lisansın kısıtlamalarına tabidir; dağıtılamaz, paylaşılamaz ve satılamaz.
+
+## 5. GARANTİ YOKTUR
+YAZILIM "OLDUĞU GİBİ" SUNULMAKTADIR. YAZAR, YAZILIMIN KULLANIMINDAN DOĞABİLECEK HİÇBİR HUKUKİ VEYA CEZAİ SORUMLULUKTAN MESUL TUTULAMAZ.
